@@ -18,7 +18,7 @@
 #
 # ---------------------------------------------------------------------------
 
-set verbosity = 0
+set verb = 0
 set data_root = ~/data
 # allow env var to override data_root
 if ( $?AFNI_REGTEST_DROOT ) then
@@ -53,11 +53,12 @@ foreach testfile ( $all_test_files )
    set tfile = $testfile:t
 
    cd $tdir
-   echo "++ running test in $tdir "
-   if ( $verbosity ) then
+   if ( $verb ) then
+      echo "++ TEST: $tdir "
       tcsh -x $tfile $data_root |& tee out.tfile
       set rv = $status
    else
+      echo -n "++ TEST: $tdir ... "
       tcsh -x $tfile $data_root >& out.tfile
       set rv = $status
    endif
