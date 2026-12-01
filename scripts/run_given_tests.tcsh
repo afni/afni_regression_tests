@@ -55,11 +55,11 @@ foreach testfile ( $all_test_files )
    cd $tdir
    if ( $verb ) then
       echo "++ TEST: $tdir "
-      tcsh -x $tfile $data_root |& tee out.tfile
+      tcsh -x $tfile $data_root |& tee out.$tfile
       set rv = $status
    else
       echo -n "++ TEST: $tdir ... "
-      tcsh -x $tfile $data_root >& out.tfile
+      tcsh -x $tfile $data_root >& out.$tfile
       set rv = $status
    endif
    if ( $rv ) then
