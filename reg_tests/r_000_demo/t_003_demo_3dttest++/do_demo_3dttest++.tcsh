@@ -18,11 +18,11 @@ echo -n $rv   >! $file_stat
 echo -n ""    >! $file_reg
 
 # set droot to required input data root
-set droot = $1
+set droot = "$1"
 
 # set needed dfull: if $droot is known, combine with $dlocal
 if ( "$droot" != "" ) then
-    set dfull = $droot/$dlocal
+    set dfull = "$droot/$dlocal"
 else
     set dfull = ''
 endif
@@ -40,27 +40,27 @@ set outset = stat.5.ttest.nii
 3dttest++ -prefix $outset                                      \
           -AminusB                                             \
           -setA Vrel                                           \
-             FP ${dfull}"OLSQ.FP.betas+tlrc.HEAD[Vrel#0_Coef]" \
-             FR ${dfull}"OLSQ.FR.betas+tlrc.HEAD[Vrel#0_Coef]" \
-             FT ${dfull}"OLSQ.FT.betas+tlrc.HEAD[Vrel#0_Coef]" \
-             FV ${dfull}"OLSQ.FV.betas+tlrc.HEAD[Vrel#0_Coef]" \
-             FX ${dfull}"OLSQ.FX.betas+tlrc.HEAD[Vrel#0_Coef]" \
-             GF ${dfull}"OLSQ.GF.betas+tlrc.HEAD[Vrel#0_Coef]" \
-             GG ${dfull}"OLSQ.GG.betas+tlrc.HEAD[Vrel#0_Coef]" \
-             GI ${dfull}"OLSQ.GI.betas+tlrc.HEAD[Vrel#0_Coef]" \
-             GK ${dfull}"OLSQ.GK.betas+tlrc.HEAD[Vrel#0_Coef]" \
-             GM ${dfull}"OLSQ.GM.betas+tlrc.HEAD[Vrel#0_Coef]" \
+             FP "${dfull}OLSQ.FP.betas+tlrc.HEAD[Vrel#0_Coef]" \
+             FR "${dfull}OLSQ.FR.betas+tlrc.HEAD[Vrel#0_Coef]" \
+             FT "${dfull}OLSQ.FT.betas+tlrc.HEAD[Vrel#0_Coef]" \
+             FV "${dfull}OLSQ.FV.betas+tlrc.HEAD[Vrel#0_Coef]" \
+             FX "${dfull}OLSQ.FX.betas+tlrc.HEAD[Vrel#0_Coef]" \
+             GF "${dfull}OLSQ.GF.betas+tlrc.HEAD[Vrel#0_Coef]" \
+             GG "${dfull}OLSQ.GG.betas+tlrc.HEAD[Vrel#0_Coef]" \
+             GI "${dfull}OLSQ.GI.betas+tlrc.HEAD[Vrel#0_Coef]" \
+             GK "${dfull}OLSQ.GK.betas+tlrc.HEAD[Vrel#0_Coef]" \
+             GM "${dfull}OLSQ.GM.betas+tlrc.HEAD[Vrel#0_Coef]" \
           -setB Arel                                           \
-             FP ${dfull}"OLSQ.FP.betas+tlrc.HEAD[Arel#0_Coef]" \
-             FR ${dfull}"OLSQ.FR.betas+tlrc.HEAD[Arel#0_Coef]" \
-             FT ${dfull}"OLSQ.FT.betas+tlrc.HEAD[Arel#0_Coef]" \
-             FV ${dfull}"OLSQ.FV.betas+tlrc.HEAD[Arel#0_Coef]" \
-             FX ${dfull}"OLSQ.FX.betas+tlrc.HEAD[Arel#0_Coef]" \
-             GF ${dfull}"OLSQ.GF.betas+tlrc.HEAD[Arel#0_Coef]" \
-             GG ${dfull}"OLSQ.GG.betas+tlrc.HEAD[Arel#0_Coef]" \
-             GI ${dfull}"OLSQ.GI.betas+tlrc.HEAD[Arel#0_Coef]" \
-             GK ${dfull}"OLSQ.GK.betas+tlrc.HEAD[Arel#0_Coef]" \
-             GM ${dfull}"OLSQ.GM.betas+tlrc.HEAD[Arel#0_Coef]" \
+             FP "${dfull}OLSQ.FP.betas+tlrc.HEAD[Arel#0_Coef]" \
+             FR "${dfull}OLSQ.FR.betas+tlrc.HEAD[Arel#0_Coef]" \
+             FT "${dfull}OLSQ.FT.betas+tlrc.HEAD[Arel#0_Coef]" \
+             FV "${dfull}OLSQ.FV.betas+tlrc.HEAD[Arel#0_Coef]" \
+             FX "${dfull}OLSQ.FX.betas+tlrc.HEAD[Arel#0_Coef]" \
+             GF "${dfull}OLSQ.GF.betas+tlrc.HEAD[Arel#0_Coef]" \
+             GG "${dfull}OLSQ.GG.betas+tlrc.HEAD[Arel#0_Coef]" \
+             GI "${dfull}OLSQ.GI.betas+tlrc.HEAD[Arel#0_Coef]" \
+             GK "${dfull}OLSQ.GK.betas+tlrc.HEAD[Arel#0_Coef]" \
+             GM "${dfull}OLSQ.GM.betas+tlrc.HEAD[Arel#0_Coef]" \
              -paired
 
 set rv = $status

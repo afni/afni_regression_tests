@@ -24,11 +24,11 @@ echo -n $rv   >! $file_stat
 echo -n ""    >! $file_reg
 
 # set droot to required input data root
-set droot = $1
+set droot = "$1"
 
 # set needed dfull: if $droot is known, combine with $dlocal
 if ( "$droot" != "" ) then
-    set dfull = $droot/$dlocal
+    set dfull = "$droot/$dlocal"
 else
     set dfull = ''
 endif

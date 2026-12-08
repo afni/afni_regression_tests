@@ -18,11 +18,11 @@ echo -n $rv   >! $file_stat
 echo -n ""    >! $file_reg
 
 # set droot to required input data root
-set droot = $1
+set droot = "$1"
 
 # set needed dfull: if $droot is known, combine with $dlocal
 if ( "$droot" != "" ) then
-    set dfull = $droot/$dlocal
+    set dfull = "$droot/$dlocal"
 else
     set dfull = ''
 endif
@@ -37,8 +37,8 @@ endif
 # if failure, goto EXIT
 
 set outset = mask_smooth.nii.gz
-3dmask_tool -input ${dfull}mask.left.vis.aud+orig  \
-            -dilate_input 5 -5                     \
+3dmask_tool -input "${dfull}"mask.left.vis.aud+orig   \
+            -dilate_input 5 -5                        \
             -prefix $outset
 set rv = $status
 
