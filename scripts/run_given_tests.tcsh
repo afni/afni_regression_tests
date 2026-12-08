@@ -25,6 +25,12 @@ if ( $?AFNI_REGTEST_DROOT ) then
    set data_root = $AFNI_REGTEST_DROOT
 endif
 
+if ( $#argv != 2 ) then
+   echo "** usage $0 INDIR NEWDIR"
+   echo "   (possibly with AFNI_REGTEST_DROOT set)"
+   exit 0
+endif
+
 # probably run with RUN tests.clean run
 set indir = $1
 set newdir = $2
