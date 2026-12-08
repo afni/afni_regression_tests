@@ -47,10 +47,24 @@ if ( ! -d $indir || ! -d $newdir ) then
    exit 1
 endif
 
-
-set all_test_files = ( `find $indir -name do_\* | sort` )
-rsync -avR $all_test_files $newdir
+# get long directory paths, including input root and tail
+cd $indir
+set inpath = `pwd`
+set inhead = $inpath:h
+set intail = $inpath:t
+cd -
 cd $newdir
+set newpath = `pwd`
+cd -
+
+# get input script names
+cd $inhead
+set all_test_files = ( `find $intail -name do_\* | sort` )
+rsync -avR $all_test_files $newpath
+cd -
+
+
+cd $newpath
 
 set all_test_files = ( `find . -name do_\* | cut -b3- | sort` )
 set nfailures = 0
