@@ -63,6 +63,8 @@ endif
 # will install testing tree under test_root
 set full_root = $dout_parent/test_root
 
+# for local playing, maybe we want to skip the actual installation
+# goto DONE_WITH_INSTALL
 
 # ===========================================================================
 # start real work
@@ -105,6 +107,12 @@ rm APMULTI*.tgz
 cd ..
 git clone https://github.com/afni/afni_regression_tests.git
 
+echo ""
+echo "    ===== installation complete"
+echo ""
+
+DONE_WITH_INSTALL:
+
 # ----------------------------------------------------------------------
 # example of running one or more tests
 
@@ -113,10 +121,28 @@ cd data_root
 setenv AFNI_REGTEST_DROOT `pwd`
 cd -
 
-# run one tree of tests
-afni_regression_tests/scripts/run_given_tests.tcsh \
-   afni_regression_tests/reg_tests/r_000_demo      \
-   results
+cat << EOF
+
+# ============================================================
+# to run one tree of tests, it is nicer to do it where we
+# just put all of the data and a new repo
+#
+#   note: the little run script does not yet have options,
+#         so specify the data root with env var:
+#              AFNI_REGTEST_DROOT
+#   note: use 2 arguments:
+#         - a path to existing test scripts
+#         - an empty output dir
+
+   cd $full_root
+
+   setenv AFNI_REGTEST_DROOT `pwd`/data_root
+
+   afni_regression_tests/scripts/run_given_tests.tcsh \\
+      afni_regression_tests/reg_tests/r_000_demo      \\
+      new_results
+
+EOF
 
 # results/r_000_demo tree mirrors input tree at
 #   afni_regression_tests/reg_tests/r_000_demo
