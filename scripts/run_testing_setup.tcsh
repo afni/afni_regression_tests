@@ -69,42 +69,40 @@ set full_root = $dout_parent/test_root
 # ===========================================================================
 # start real work
 
+# ----------------------------------------------------------------------
+# make initial directory and begin install under $full_root
+
 # init regression data root, call it data_root
 set dirreg = $full_root/data_root
 mkdir -p $dirreg
 
-# start with bootcamp data, either with data dir or not
-if ( -d $dboot_packs ) then
+# and work in directory $full_root
+cd $full_root
+
+# ----------------------------------------------------------------------
+# get test data, possibly located elsewhere
+
+# if tgz tree is elsewhere, go there now
+if ( $dboot_packs != "" ) then
    cd $dboot_packs
-   install_bootcamp_data.tcsh -do_install yes -install_root $dirreg
-   set rv = $status
+endif
+
+# we have a testing data site, use -get_test_data yes
+install_bootcamp_data.tcsh -do_install yes -install_root $dirreg \
+                           -get_test_data yes
+set rv = $status
+
+# if tgz tree is elsewhere, return from there
+if ( $dboot_packs != "" ) then
    cd -
-else
-   install_bootcamp_data.tcsh -do_install yes -install_root $dirreg \
-                              -do_clean yes
-   set rv = $status
+endif
+
 endif
 if ( $rv ) exit 1
 
-
-# some data is probably not needed for now (SUMA files should come from ad7)
-cd $dirreg
-rm -fr bootcamp_qc_sub_* suma_demo std_meshes afni_handouts
-
-# get AFNI_data4
-afni_open -aw AFNI_data4.tgz
-tar xfz AFNI_data4.tgz
-rm AFNI_data4.tgz
-
-# get APMULTI demos
-@Install_APMULTI_Demo1_rest
-@Install_APMULTI_Demo2_realtime
-rm APMULTI*.tgz
-
 # ----------------------------------------------------------------------
-# back at $full_root, get regression_tests tree
+# still at $full_root, get regression_tests tree
 
-cd ..
 git clone https://github.com/afni/afni_regression_tests.git
 
 echo ""
