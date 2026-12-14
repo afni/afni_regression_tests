@@ -60,8 +60,12 @@ if ( $#argv >= 2 ) then
 endif
 
 
-# will install testing tree under test_root
-set full_root = $dout_parent/test_root
+# will install testing tree under test_root, but maybe we are already there
+if ( "$dout_parent:t" != test_root ) then
+   set full_root = $dout_parent/test_root
+else
+   set full_root = $dout_parent
+endif
 
 # for local playing, maybe we want to skip the actual installation
 # goto DONE_WITH_INSTALL
@@ -103,10 +107,18 @@ if ( $rv ) exit 1
 # ----------------------------------------------------------------------
 # still at $full_root, get regression_tests tree
 
-git clone https://github.com/afni/afni_regression_tests.git
+if ( -d afni_regression_tests ) then
+   cd afni_regression_tests
+   git pull origin master
+   cd -
+else
+   git clone https://github.com/afni/afni_regression_tests.git
+endif
 
 echo ""
-echo "    ===== installation complete"
+echo ""
+echo "    ===== installation complete ====="
+echo ""
 echo ""
 
 DONE_WITH_INSTALL:
