@@ -66,13 +66,12 @@ set outset = stat.5.ttest.nii
              GM "${dfull}OLSQ.GM.betas+tlrc.HEAD[Arel#0_Coef]" \
              -paired
 
-# ===== END CHANGE =====
-
 set rv = $status
 
 if ( $rv ) then
    goto EXIT
 endif
+# ===== END CHANGE =====
 
 # ----------------------------------------------------------------------
 # basic tests from above process - run any basis tests (non-regression)

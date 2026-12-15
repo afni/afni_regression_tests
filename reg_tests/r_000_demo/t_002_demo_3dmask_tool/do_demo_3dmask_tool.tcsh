@@ -43,11 +43,11 @@ set outset = mask_smooth.nii.gz
             -dilate_input 5 -5                        \
             -prefix $outset
 set rv = $status
-# ===== END CHANGE =====
 
 if ( $rv ) then
    goto EXIT
 endif
+# ===== END CHANGE =====
 
 # ----------------------------------------------------------------------
 # basic tests from above process - run any basis tests (non-regression)

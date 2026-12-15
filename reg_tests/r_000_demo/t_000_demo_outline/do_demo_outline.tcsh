@@ -119,11 +119,11 @@ echo "I like cheese" > $myoutput
 set dout = tiny_image.nii
 nifti_tool -make_im -prefix $dout
 set rv = $status
-# ===== END CHANGE =====
 
 if ( $rv ) then
    goto EXIT
 endif
+# ===== END CHANGE =====
 
 # ----------------------------------------------------------------------
 # basic tests from above process - run any basis tests (non-regression)
