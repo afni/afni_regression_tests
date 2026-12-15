@@ -42,14 +42,14 @@ endif
 #
 # if failure, goto EXIT
 
-# ----- START CHANGE: main process commands -----
+# ===== START CHANGE: run main commands to test =====
 ls -l >! files.ls.txt
 set rv = $status
 
 if ( $rv ) then
    goto EXIT
 endif
-# ----- END CHANGE -----
+# ===== END CHANGE =====
 
 # ----------------------------------------------------------------------
 # basic tests from above process - run any basis tests (non-regression)
@@ -61,13 +61,13 @@ endif
 
 set rv = 0
 
-# ----- START CHANGE: perform local test(s) -----
+# ===== START CHANGE: perform local test(s) =====
 if ( ! -f files.ls.txt ) then
    echo "== stat: FAIL: missing output"
    set rv = 1
    goto EXIT
 endif
-# ----- END CHANGE: local test(s) -----
+# ===== END CHANGE =====
 
 # ===============================================
 # KEEP: if we are here, the basic tests succeeded

@@ -7,6 +7,7 @@
 # ----------------------------------------------------------------------
 # # set 4 required variables: dfull, rv, file_stat, file_reg
 
+# CHANGE: local data root (e.g. "" or "AFNI_data7/task_demo_ap/sub-000/")
 set dlocal = "AFNI_data6/group_results/"
 
 # ===== start KEEP: do not alter ============================================
@@ -36,6 +37,8 @@ endif
 #
 # if failure, goto EXIT
 
+# ===== START CHANGE: run main commands to test =====
+
 set outset = stat.5.ttest.nii
 3dttest++ -prefix $outset                                      \
           -AminusB                                             \
@@ -63,6 +66,8 @@ set outset = stat.5.ttest.nii
              GM "${dfull}OLSQ.GM.betas+tlrc.HEAD[Arel#0_Coef]" \
              -paired
 
+# ===== END CHANGE =====
+
 set rv = $status
 
 if ( $rv ) then
@@ -79,14 +84,13 @@ endif
 
 set rv = 0
 
-# ----- perform local test(s) : START CHANGE -----
+# ===== START CHANGE: perform local test(s) =====
 if ( ! -f $outset ) then
    echo "== stat: FAIL: missing output, $outset"
    set rv = 1
    goto EXIT
 endif
-
-# ----- end local test(s) : END CHANGE -----
+# ===== END CHANGE =====
 
 # ===============================================
 # KEEP: if we are here, the basic tests succeeded

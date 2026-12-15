@@ -111,7 +111,7 @@ endif
 #
 # if failure, goto EXIT
 
-# ===== START CHANGE : run main commands to test =====
+# ===== START CHANGE: run main commands to test =====
 # e.g. create 2 output files and check the status of nifti_tool
 set myoutput = out.process.txt
 echo "I like cheese" > $myoutput
@@ -135,7 +135,7 @@ endif
 
 set rv = 0
 
-# ===== START CHANGE : perform local test(s) =====
+# ===== START CHANGE: perform local test(s) =====
 if ( ! -f $myoutput ) then
    echo "== stat: FAIL: missing output"
    set rv = 1

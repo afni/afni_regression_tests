@@ -7,6 +7,7 @@
 # ----------------------------------------------------------------------
 # set 4 required variables: dfull, rv, file_stat, file_reg
 
+# CHANGE: local data root (e.g. "" or "AFNI_data7/task_demo_ap/sub-000/")
 set dlocal = "AFNI_data6/afni/"
 
 # ===== start KEEP: do not alter ============================================
@@ -36,11 +37,13 @@ endif
 #
 # if failure, goto EXIT
 
+# ===== START CHANGE: run main commands to test =====
 set outset = mask_smooth.nii.gz
 3dmask_tool -input "${dfull}"mask.left.vis.aud+orig   \
             -dilate_input 5 -5                        \
             -prefix $outset
 set rv = $status
+# ===== END CHANGE =====
 
 if ( $rv ) then
    goto EXIT
@@ -56,7 +59,7 @@ endif
 
 set rv = 0
 
-# ----- perform local test(s) : START CHANGE -----
+# ===== START CHANGE: perform local test(s) =====
 if ( ! -f $outset ) then
    echo "== stat: FAIL: missing output, $outset"
    set rv = 1
@@ -72,7 +75,7 @@ if ( "$nvox" != 303 ) then
 endif
 set tout = out.nvox.txt
 echo $nvox >! $tout
-# ----- end local test(s) : END CHANGE -----
+# ===== END CHANGE =====
 
 # ===============================================
 # KEEP: if we are here, the basic tests succeeded
